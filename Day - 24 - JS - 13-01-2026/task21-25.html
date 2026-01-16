@@ -1,0 +1,82 @@
+<!-- ================= TASK 21 ================= -->
+<section id="task21">
+<h2>21. Responsive Navigation Menu (Toggle)</h2>
+<button onclick="toggleMenu()">☰ Menu</button>
+<ul id="navMenu" style="display:none;">
+<li>Home</li><li>About</li><li>Contact</li>
+</ul>
+</section>
+
+<!-- ================= TASK 22 ================= -->
+<section id="task22">
+<h2>22. User Activity Tracker</h2>
+<button onclick="addActivity()">Record Activity</button>
+<ul id="activityList"></ul>
+</section>
+
+<!-- ================= TASK 23 ================= -->
+<section id="task23">
+<h2>23. Profile Completion Status</h2>
+<input id="pcName" placeholder="Name" onkeyup="checkProfile()">
+<input id="pcEmail" placeholder="Email" onkeyup="checkProfile()">
+<p><b>Status:</b> <span id="pStatus">Incomplete</span></p>
+</section>
+
+<!-- ================= TASK 24 ================= -->
+<section id="task24">
+<h2>24. Survey Form (Show Results)</h2>
+<select id="svChoice">
+<option>Yes</option><option>No</option><option>Maybe</option>
+</select>
+<button onclick="saveSurvey()">Vote</button>
+<p><b>Yes:</b> <span id="sy">0</span></p>
+<p><b>No:</b> <span id="sn">0</span></p>
+<p><b>Maybe:</b> <span id="sm">0</span></p>
+</section>
+
+<!-- ================= TASK 25 ================= -->
+<section id="task25">
+<h2>25. Simple Chat UI (No Backend)</h2>
+<input id="chatText" placeholder="Type message">
+<button onclick="sendChat()">Send</button>
+<ul id="chatList"></ul>
+</section>
+
+<script>
+// ---------- TASK 21 ----------
+function toggleMenu(){
+ navMenu.style.display = navMenu.style.display==="none" ? "block" : "none";
+}
+
+// ---------- TASK 22 ----------
+function addActivity(){
+ let li=document.createElement("li");
+ li.textContent="User clicked at " + new Date().toLocaleTimeString();
+ activityList.appendChild(li);
+}
+
+// ---------- TASK 23 ----------
+function checkProfile(){
+ let name=pcName.value.trim(), mail=pcEmail.value.trim();
+ pStatus.textContent = (name && /\S+@\S+\.\S+/.test(mail)) ? "Complete" : "Incomplete";
+}
+
+// ---------- TASK 24 ----------
+let y=0,n=0,m=0;
+function saveSurvey(){
+ if(svChoice.value==="Yes") y++;
+ else if(svChoice.value==="No") n++;
+ else m++;
+ sy.textContent=y; sn.textContent=n; sm.textContent=m;
+}
+
+// ---------- TASK 25 ----------
+function sendChat(){
+ let msg=chatText.value.trim();
+ if(!msg){alert("Type something");return;}
+ let li=document.createElement("li");
+ li.textContent="You: "+msg;
+ chatList.appendChild(li);
+ chatText.value="";
+}
+</script>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>50 JS Mini Apps - Day 24</title>
+<style>
+body{font-family:Arial;margin:0;padding:20px;background:#eef1f5;}
+h2{background:#222;color:white;padding:8px;border-radius:4px;}
+section{background:#fff;margin:15px 0;padding:15px;border-radius:6px;box-shadow:0 0 5px #ccc;}
+input,button,textarea,select{padding:6px;margin:5px 0;width:100%;box-sizing:border-box;}
+ul{list-style:none;padding:0;}
+li{background:#ececec;padding:6px;margin:3px 0;border-radius:4px;}
+button{cursor:pointer;} 
+label{font-weight:bold;}
+.flex{display:flex;gap:10px;}
+</style>
+</head>
+<body>
+
+<!-- ================= TASK 1 ================= -->
+<section id="task1">
+<h2>1. Student Registration</h2>
+<input id="sname" placeholder="Name">
+<input id="sage" type="number" placeholder="Age">
+<button onclick="addStudent()">Register</button>
+<ul id="studentList"></ul>
+</section>
+
+<!-- ================= TASK 2 ================= -->
+<section id="task2">
+<h2>2. Login & Logout (localStorage)</h2>
+<div id="loginBox">
+<input id="loginUser" placeholder="Enter Username">
+<button onclick="login()">Login</button>
+</div>
+<div id="welcomeBox" style="display:none;">
+<p id="welcomeMsg"></p>
+<button onclick="logout()">Logout</button>
+</div>
+</section>
+
+<!-- ================= TASK 3 ================= -->
+<section id="task3">
+<h2>3. To-Do Manager</h2>
+<input id="todoText" placeholder="Add task">
+<button onclick="addTodo()">Add</button>
+<ul id="todoList"></ul>
+</section>
+
+<!-- ================= TASK 4 ================= -->
+<section id="task4">
+<h2>4. Notes App</h2>
+<textarea id="noteText" placeholder="Write a note..."></textarea>
+<button onclick="addNote()">Save note</button>
+<ul id="noteList"></ul>
+</section>
+
+<!-- ================= TASK 5 ================= -->
+<section id="task5">
+<h2>5. User Profile Preview</h2>
+<input id="pname" placeholder="Name">
+<input id="pcity" placeholder="City">
+<button onclick="saveProfile()">Save</button>
+<p><b>Preview:</b></p>
+<p id="profilePreview"></p>
+</section>
+
+<script>
+// ---------- TASK 1 ----------
+function addStudent(){
+ let n=sname.value.trim(), a=sage.value.trim();
+ if(!n||!a){alert("Fill all fields");return;}
+ let li=document.createElement("li");
+ li.textContent=`${n} - ${a}`;
+ studentList.appendChild(li);
+ sname.value=""; sage.value="";
+}
+
+// ---------- TASK 2 ----------
+if(localStorage.user){showWelcome();}
+function login(){
+ let u=loginUser.value.trim();
+ if(!u){alert("Enter username");return;}
+ localStorage.user=u;
+ showWelcome();
+}
+function showWelcome(){
+ loginBox.style.display="none";
+ welcomeBox.style.display="block";
+ welcomeMsg.textContent=`Welcome, ${localStorage.user}`;
+}
+function logout(){
+ localStorage.removeItem("user");
+ loginBox.style.display="block";
+ welcomeBox.style.display="none";
+}
+
+// ---------- TASK 3 ----------
+function addTodo(){
+ let t=todoText.value.trim();
+ if(!t){alert("Enter task");return;}
+ let li=document.createElement("li");
+ li.innerHTML=`${t} <button onclick="this.parentElement.remove()">Delete</button>`;
+ todoList.appendChild(li);
+ todoText.value="";
+}
+
+// ---------- TASK 4 ----------
+function addNote(){
+ let txt=noteText.value.trim();
+ if(!txt){alert("Write something");return;}
+ let li=document.createElement("li");
+ li.innerHTML=`${txt} <button onclick="this.parentElement.remove()">X</button>`;
+ noteList.appendChild(li);
+ noteText.value="";
+}
+
+// ---------- TASK 5 ----------
+function saveProfile(){
+ let n=pname.value.trim(), c=pcity.value.trim();
+ if(!n||!c){alert("Enter both fields");return;}
+ profilePreview.textContent=`${n} from ${c}`;
+}
+</script>

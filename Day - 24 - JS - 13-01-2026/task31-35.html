@@ -1,0 +1,105 @@
+<!-- ================= TASK 31 ================= -->
+<section id="task31">
+<h2>31. Mini CRM (Customer List & Details)</h2>
+<input id="crmName" placeholder="Customer Name">
+<input id="crmEmail" placeholder="Email">
+<button onclick="addCustomer()">Add</button>
+<ul id="crmList"></ul>
+<p id="crmDetail"></p>
+</section>
+
+<!-- ================= TASK 32 ================= -->
+<section id="task32">
+<h2>32. Support Ticket System (UI Only)</h2>
+<input id="tkTitle" placeholder="Issue Title">
+<textarea id="tkMsg" placeholder="Describe issue"></textarea>
+<button onclick="addTicket()">Submit Ticket</button>
+<ul id="ticketList"></ul>
+</section>
+
+<!-- ================= TASK 33 ================= -->
+<section id="task33">
+<h2>33. Employee Attendance (UI Logic)</h2>
+<input id="empName" placeholder="Employee Name">
+<button onclick="markPresent()">Present</button>
+<ul id="attList"></ul>
+</section>
+
+<!-- ================= TASK 34 ================= -->
+<section id="task34">
+<h2>34. Dashboard Analytics (Static)</h2>
+<p>Users: <span id="dUsers">0</span></p>
+<p>Tasks: <span id="dTasks">0</span></p>
+<p>Sales: <span id="dSales">0</span></p>
+<button onclick="updateStats()">Update</button>
+</section>
+
+<!-- ================= TASK 35 ================= -->
+<section id="task35">
+<h2>35. Form Wizard (Conditional Step)</h2>
+<p id="fwText">Step 1: Enter Name</p>
+<input id="fwInput">
+<button onclick="fwNext()">Next</button>
+<ul id="fwList"></ul>
+</section>
+
+<script>
+// ---------- TASK 31 ----------
+function addCustomer(){
+ let n=crmName.value.trim(), e=crmEmail.value.trim();
+ if(!n||!e){alert("Enter name & email");return;}
+ let li=document.createElement("li");
+ li.textContent=n;
+ li.onclick=()=>crmDetail.textContent=`${n}, ${e}`;
+ crmList.appendChild(li);
+ crmName.value=""; crmEmail.value="";
+}
+
+// ---------- TASK 32 ----------
+function addTicket(){
+ let t=tkTitle.value.trim(), m=tkMsg.value.trim();
+ if(!t||!m){alert("Fill all fields");return;}
+ let li=document.createElement("li");
+ li.textContent=`${t} - ${m}`;
+ ticketList.appendChild(li);
+ tkTitle.value=""; tkMsg.value="";
+}
+
+// ---------- TASK 33 ----------
+function markPresent(){
+ let n=empName.value.trim();
+ if(!n){alert("Enter name");return;}
+ let li=document.createElement("li");
+ li.textContent=`${n} ✔ Present`;
+ attList.appendChild(li);
+ empName.value="";
+}
+
+// ---------- TASK 34 ----------
+let u=0,t=0,s=0;
+function updateStats(){
+ u+=5; t+=10; s+=100;
+ dUsers.textContent=u;
+ dTasks.textContent=t;
+ dSales.textContent=s;
+}
+
+// ---------- TASK 35 ----------
+let fwStep=1, fwData=[];
+function fwNext(){
+ let v=fwInput.value.trim();
+ if(!v){alert("Enter something");return;}
+ fwData.push(v);
+ fwList.innerHTML="";
+ fwData.forEach(x=>{
+   let li=document.createElement("li");
+   li.textContent=x;
+   fwList.appendChild(li);
+ });
+ fwStep++;
+ if(fwStep===2){fwText.textContent="Step 2: Enter Email";}
+ else if(fwStep===3){fwText.textContent="Step 3: Enter Age";}
+ else{fwText.textContent="Done"; fwInput.disabled=true;}
+ fwInput.value="";
+}
+</script>

@@ -1,0 +1,111 @@
+<!-- ================= TASK 26 ================= -->
+<section id="task26">
+<h2>26. User Settings Auto-Save</h2>
+<input id="setUser" placeholder="Username">
+<select id="setLang">
+<option>English</option><option>Tamil</option><option>Hindi</option>
+</select>
+<p><b>Saved:</b> <span id="savedSettings"></span></p>
+</section>
+
+<!-- ================= TASK 27 ================= -->
+<section id="task27">
+<h2>27. Product Management with Search</h2>
+<input id="prodInput" placeholder="New Product">
+<button onclick="addProduct()">Add</button>
+<input id="prodSearch" placeholder="Search..." onkeyup="filterProd()">
+<ul id="prodList"></ul>
+</section>
+
+<!-- ================= TASK 28 ================= -->
+<section id="task28">
+<h2>28. Registration Approval</h2>
+<input id="applName" placeholder="Applicant Name">
+<button onclick="addApplicant()">Submit</button>
+<ul id="pendingList"></ul>
+<ul id="approvedList"></ul>
+</section>
+
+<!-- ================= TASK 29 ================= -->
+<section id="task29">
+<h2>29. Form Draft Save</h2>
+<input id="draftName" placeholder="Name">
+<textarea id="draftMsg" placeholder="Message"></textarea>
+<button onclick="saveDraft()">Save Draft</button>
+<p><b>Saved Draft:</b> <span id="draftPreview"></span></p>
+</section>
+
+<!-- ================= TASK 30 ================= -->
+<section id="task30">
+<h2>30. Session Timeout Warning</h2>
+<p id="timeoutMsg">Active session...</p>
+</section>
+
+<script>
+// ---------- TASK 26 ----------
+function updateSettings(){
+ localStorage.username=setUser.value;
+ localStorage.language=setLang.value;
+ savedSettings.textContent=`${localStorage.username} (${localStorage.language})`;
+}
+setUser.onkeyup=updateSettings;
+setLang.onchange=updateSettings;
+if(localStorage.username){
+ setUser.value=localStorage.username;
+ setLang.value=localStorage.language;
+ savedSettings.textContent=`${localStorage.username} (${localStorage.language})`;
+}
+
+// ---------- TASK 27 ----------
+function addProduct(){
+ let p=prodInput.value.trim();
+ if(!p){alert("Enter product");return;}
+ let li=document.createElement("li");
+ li.textContent=p;
+ prodList.appendChild(li);
+ prodInput.value="";
+}
+function filterProd(){
+ let text=prodSearch.value.toLowerCase();
+ [...prodList.children].forEach(li=>{
+  li.style.display = li.textContent.toLowerCase().includes(text) ? "block" : "none";
+ });
+}
+
+// ---------- TASK 28 ----------
+function addApplicant(){
+ let a=applName.value.trim();
+ if(!a){alert("Enter name");return;}
+ let li=document.createElement("li");
+ li.innerHTML=`${a} <button onclick="approveApplicant(this)">Approve</button>`;
+ pendingList.appendChild(li);
+ applName.value="";
+}
+function approveApplicant(btn){
+ let name=btn.parentElement.firstChild.textContent;
+ let li=document.createElement("li");
+ li.textContent=name;
+ approvedList.appendChild(li);
+ btn.parentElement.remove();
+}
+
+// ---------- TASK 29 ----------
+function saveDraft(){
+ localStorage.dName=draftName.value;
+ localStorage.dMsg=draftMsg.value;
+ draftPreview.textContent=`${draftName.value}: ${draftMsg.value}`;
+}
+if(localStorage.dName){
+ draftName.value=localStorage.dName;
+ draftMsg.value=localStorage.dMsg;
+ draftPreview.textContent=`${localStorage.dName}: ${localStorage.dMsg}`;
+}
+
+// ---------- TASK 30 ----------
+let seconds=0;
+setInterval(()=>{
+ seconds++;
+ if(seconds>10){ timeoutMsg.textContent="⚠ Session expiring soon!"; }
+ if(seconds>20){ timeoutMsg.textContent="❌ Session expired"; }
+},1000);
+</script>

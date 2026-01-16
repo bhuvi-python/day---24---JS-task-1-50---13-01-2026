@@ -1,0 +1,95 @@
+<!-- ================= TASK 46 ================= -->
+<section id="task46">
+<h2>46. System Settings Dashboard</h2>
+<label>Volume: <input type="range" id="sysVol" min="0" max="100" oninput="updateSys()"></label>
+<label>Brightness: <input type="range" id="sysBright" min="0" max="100" oninput="updateSys()"></label>
+<p><b>Settings:</b> <span id="sysOut"></span></p>
+</section>
+
+<!-- ================= TASK 47 ================= -->
+<section id="task47">
+<h2>47. User Report Generator</h2>
+<input id="repName" placeholder="User Name">
+<input id="repTask" placeholder="Task Done">
+<button onclick="genReport()">Generate</button>
+<p id="repOut"></p>
+</section>
+
+<!-- ================= TASK 48 ================= -->
+<section id="task48">
+<h2>48. Basic Booking Form</h2>
+<input id="bkName" placeholder="Name">
+<input id="bkDate" type="date">
+<button onclick="book()">Book</button>
+<ul id="bkList"></ul>
+</section>
+
+<!-- ================= TASK 49 ================= -->
+<section id="task49">
+<h2>49. Form-based Calculator</h2>
+<input id="c1" type="number" placeholder="Num 1">
+<input id="c2" type="number" placeholder="Num 2">
+<select id="cOp">
+<option>+</option><option>-</option><option>*</option><option>/</option>
+</select>
+<button onclick="calc()">Calculate</button>
+<p id="cResult"></p>
+</section>
+
+<!-- ================= TASK 50 ================= -->
+<section id="task50">
+<h2>50. Complete Mini Admin Dashboard</h2>
+<input id="adUser" placeholder="User Name">
+<button onclick="addDashUser()">Add User</button>
+<ul id="dashUsers"></ul>
+<p><b>Users Count:</b> <span id="duCount">0</span></p>
+</section>
+
+<script>
+// ---------- TASK 46 ----------
+function updateSys(){
+ sysOut.textContent=`Vol: ${sysVol.value} | Bright: ${sysBright.value}`;
+}
+
+// ---------- TASK 47 ----------
+function genReport(){
+ let n=repName.value.trim(), t=repTask.value.trim();
+ if(!n||!t){alert("Enter both");return;}
+ repOut.textContent=`${n} completed ${t}`;
+ repName.value=""; repTask.value="";
+}
+
+// ---------- TASK 48 ----------
+function book(){
+ let n=bkName.value.trim(), d=bkDate.value;
+ if(!n||!d){alert("Enter name & date");return;}
+ let li=document.createElement("li");
+ li.textContent=`${n} booked on ${d}`;
+ bkList.appendChild(li);
+ bkName.value=""; bkDate.value="";
+}
+
+// ---------- TASK 49 ----------
+function calc(){
+ let n1=Number(c1.value), n2=Number(c2.value), op=cOp.value;
+ let r;
+ if(op==='+') r=n1+n2;
+ if(op==='-') r=n1-n2;
+ if(op==='*') r=n1*n2;
+ if(op==='/') r=n2!==0? n1/n2 : "Err";
+ cResult.textContent="Result: "+r;
+}
+
+// ---------- TASK 50 ----------
+let dashCount=0;
+function addDashUser(){
+ let u=adUser.value.trim();
+ if(!u){alert("Enter name");return;}
+ let li=document.createElement("li");
+ li.textContent=u;
+ dashUsers.appendChild(li);
+ dashCount++;
+ duCount.textContent=dashCount;
+ adUser.value="";
+}
+</script>

@@ -1,0 +1,97 @@
+ <!-- ================= TASK 41 ================= -->
+<section id="task41">
+<h2>41. E-Learning Course Listing</h2>
+<input id="crsTitle" placeholder="Course Title">
+<button onclick="addCourse()">Add Course</button>
+<ul id="courseList"></ul>
+</section>
+
+<!-- ================= TASK 42 ================= -->
+<section id="task42">
+<h2>42. Task Progress Monitor</h2>
+<input id="tpTask" placeholder="Task Name">
+<select id="tpStatus">
+<option>Pending</option><option>In Progress</option><option>Done</option>
+</select>
+<button onclick="addProgress()">Add</button>
+<ul id="progressList"></ul>
+</section>
+
+<!-- ================= TASK 43 ================= -->
+<section id="task43">
+<h2>43. Form Validation Rules Manager</h2>
+<input id="ruleTxt" placeholder="Add rule">
+<button onclick="addRule()">Add</button>
+<ul id="ruleList"></ul>
+</section>
+
+<!-- ================= TASK 44 ================= -->
+<section id="task44">
+<h2>44. User Account Deactivation</h2>
+<input id="daUser" placeholder="Username">
+<button onclick="deactivateUser()">Deactivate</button>
+<ul id="deactList"></ul>
+</section>
+
+<!-- ================= TASK 45 ================= -->
+<section id="task45">
+<h2>45. Mini Project Tracker</h2>
+<input id="prName" placeholder="Project Name">
+<select id="prStage">
+<option>Idea</option><option>Planning</option><option>Development</option><option>Complete</option>
+</select>
+<button onclick="addProject()">Add</button>
+<ul id="projectList"></ul>
+</section>
+
+<script>
+// ---------- TASK 41 ----------
+function addCourse(){
+ let c=crsTitle.value.trim();
+ if(!c){alert("Enter course");return;}
+ let li=document.createElement("li");
+ li.textContent=c;
+ courseList.appendChild(li);
+ crsTitle.value="";
+}
+
+// ---------- TASK 42 ----------
+function addProgress(){
+ let t=tpTask.value.trim(), s=tpStatus.value;
+ if(!t){alert("Enter task");return;}
+ let li=document.createElement("li");
+ li.textContent=`${t} - ${s}`;
+ progressList.appendChild(li);
+ tpTask.value="";
+}
+
+// ---------- TASK 43 ----------
+function addRule(){
+ let r=ruleTxt.value.trim();
+ if(!r){alert("Enter rule");return;}
+ let li=document.createElement("li");
+ li.textContent=r;
+ ruleList.appendChild(li);
+ ruleTxt.value="";
+}
+
+// ---------- TASK 44 ----------
+function deactivateUser(){
+ let u=daUser.value.trim();
+ if(!u){alert("Enter username");return;}
+ let li=document.createElement("li");
+ li.textContent=`${u} ❌ Deactivated`;
+ deactList.appendChild(li);
+ daUser.value="";
+}
+
+// ---------- TASK 45 ----------
+function addProject(){
+ let p=prName.value.trim(), s=prStage.value;
+ if(!p){alert("Enter project");return;}
+ let li=document.createElement("li");
+ li.textContent=`${p} - ${s}`;
+ projectList.appendChild(li);
+ prName.value="";
+}
+</script>

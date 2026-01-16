@@ -1,0 +1,104 @@
+<!-- ================= TASK 16 ================= -->
+<section id="task16">
+<h2>16. Login Attempts Tracker</h2>
+<input id="lgUser" placeholder="Username">
+<input id="lgPass" type="password" placeholder="Password">
+<button onclick="trackLogin()">Login</button>
+<p>Attempts: <span id="attempts">0</span></p>
+</section>
+
+<!-- ================= TASK 17 ================= -->
+<section id="task17">
+<h2>17. User Feedback Dashboard</h2>
+<input id="fdUser" placeholder="Name">
+<select id="fdRate">
+<option value="5">⭐ ⭐ ⭐ ⭐ ⭐</option>
+<option value="4">⭐ ⭐ ⭐ ⭐</option>
+<option value="3">⭐ ⭐ ⭐</option>
+<option value="2">⭐ ⭐</option>
+<option value="1">⭐</option>
+</select>
+<button onclick="saveDashFeedback()">Submit</button>
+<ul id="dashList"></ul>
+<p><b>Average Rating:</b> <span id="avgRate">0</span></p>
+</section>
+
+<!-- ================= TASK 18 ================= -->
+<section id="task18">
+<h2>18. Admin Panel (Add/Edit/Delete)</h2>
+<input id="adName" placeholder="User name">
+<button onclick="addAdmin()">Add</button>
+<ul id="adminList"></ul>
+</section>
+
+<!-- ================= TASK 19 ================= -->
+<section id="task19">
+<h2>19. Form Submission History</h2>
+<input id="hsInput" placeholder="Enter text">
+<button onclick="saveHistory()">Save</button>
+<ul id="historyList"></ul>
+</section>
+
+<!-- ================= TASK 20 ================= -->
+<section id="task20">
+<h2>20. Notification Center</h2>
+<button onclick="sendNotice()">Show Notice</button>
+<ul id="noticeList"></ul>
+</section>
+
+<script>
+// ---------- TASK 16 ----------
+let tries=0;
+function trackLogin(){
+ tries++;
+ attempts.textContent=tries;
+ if(tries>=3) alert("Too many tries!");
+}
+
+// ---------- TASK 17 ----------
+let ratings=[];
+function saveDashFeedback(){
+ let n=fdUser.value.trim(), r=Number(fdRate.value);
+ if(!n){alert("Enter name");return;}
+ ratings.push(r);
+ let li=document.createElement("li");
+ li.textContent=`${n} - ${"⭐".repeat(r)}`;
+ dashList.appendChild(li);
+ let avg = ratings.reduce((a,b)=>a+b,0)/ratings.length;
+ avgRate.textContent=avg.toFixed(1);
+ fdUser.value="";
+}
+
+// ---------- TASK 18 ----------
+function addAdmin(){
+ let u=adName.value.trim();
+ if(!u){alert("Enter username");return;}
+ let li=document.createElement("li");
+ li.innerHTML=`${u} 
+   <button onclick="editAdmin(this)">Edit</button>
+   <button onclick="this.parentElement.remove()">Delete</button>`;
+ adminList.appendChild(li);
+ adName.value="";
+}
+function editAdmin(btn){
+ let newName=prompt("Enter new name");
+ if(newName) btn.parentElement.firstChild.textContent=newName+" ";
+}
+
+// ---------- TASK 19 ----------
+function saveHistory(){
+ let txt=hsInput.value.trim();
+ if(!txt){alert("Type something");return;}
+ let li=document.createElement("li");
+ li.textContent=txt;
+ historyList.appendChild(li);
+ hsInput.value="";
+}
+
+// ---------- TASK 20 ----------
+function sendNotice(){
+ let li=document.createElement("li");
+ li.textContent="🔔 New Notification at " + new Date().toLocaleTimeString();
+ noticeList.appendChild(li);
+}
+</script>

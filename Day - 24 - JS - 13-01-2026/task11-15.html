@@ -1,0 +1,100 @@
+<!-- ================= TASK 11 ================= -->
+<section id="task11">
+<h2>11. Real-time Form Validation</h2>
+<input id="vname" placeholder="Name" onkeyup="validateForm()">
+<span id="msgName"></span>
+<input id="vemail" placeholder="Email" onkeyup="validateForm()">
+<span id="msgEmail"></span>
+<button id="vbtn" disabled>Submit</button>
+</section>
+
+<!-- ================= TASK 12 ================= -->
+<section id="task12">
+<h2>12. Product Search & Filter</h2>
+<input id="psearch" placeholder="Search product..." onkeyup="filterProducts()">
+<ul id="productList12"></ul>
+</section>
+
+<!-- ================= TASK 13 ================= -->
+<section id="task13">
+<h2>13. Dashboard Switcher</h2>
+<select id="pageSelect" onchange="switchPage()">
+<option value="">Select page</option>
+<option>Home</option><option>Profile</option><option>Settings</option>
+</select>
+<p id="displayPage"></p>
+</section>
+
+<!-- ================= TASK 14 ================= -->
+<section id="task14">
+<h2>14. Multi-Step Registration</h2>
+<div id="stepBox">
+<p id="stepText">Step 1: Enter Name</p>
+<input id="stepInput">
+<button onclick="nextStep()">Next</button>
+</div>
+<ul id="stepsResult"></ul>
+</section>
+
+<!-- ================= TASK 15 ================= -->
+<section id="task15">
+<h2>15. Theme Switcher (Save Preference)</h2>
+<button onclick="toggleTheme()">Toggle Theme</button>
+</section>
+
+<script>
+// ---------- TASK 11 ----------
+function validateForm(){
+ let n=vname.value.trim(), e=vemail.value.trim();
+ msgName.textContent = n ? "" : "* Required";
+ msgEmail.textContent = /\S+@\S+\.\S+/.test(e) ? "" : "* Invalid";
+ vbtn.disabled = !(n && /\S+@\S+\.\S+/.test(e));
+}
+
+// ---------- TASK 12 ----------
+let products=["Apple","Banana","Milk","Bread","Sugar","Rice"];
+products.forEach(p=>{
+ let li=document.createElement("li");
+ li.textContent=p;
+ productList12.appendChild(li);
+});
+function filterProducts(){
+ let text=psearch.value.toLowerCase();
+ [...productList12.children].forEach(li=>{
+   li.style.display = li.textContent.toLowerCase().includes(text)?"block":"none";
+ });
+}
+
+// ---------- TASK 13 ----------
+function switchPage(){
+ displayPage.textContent = "You selected: " + pageSelect.value;
+}
+
+// ---------- TASK 14 ----------
+let step=1, data=[];
+function nextStep(){
+ let val=stepInput.value.trim();
+ if(!val){alert("Enter something");return;}
+ data.push(val);
+ stepsResult.innerHTML="";
+ data.forEach(d=>{let li=document.createElement("li");li.textContent=d;stepsResult.appendChild(li);});
+
+ step++;
+ if(step==2){stepText.textContent="Step 2: Enter Email";}
+ else if(step==3){stepText.textContent="Step 3: Enter Phone";}
+ else{stepText.textContent="Done!"; stepInput.disabled=true;}
+ stepInput.value="";
+}
+
+// ---------- TASK 15 ----------
+if(localStorage.theme==="dark"){document.body.style.background="#222";document.body.style.color="#fff";}
+function toggleTheme(){
+ if(localStorage.theme==="dark"){
+   localStorage.theme="light";
+   document.body.style.background="#eef1f5";document.body.style.color="#000";
+ }else{
+   localStorage.theme="dark";
+   document.body.style.background="#222";document.body.style.color="#fff";
+ }
+}
+</script>

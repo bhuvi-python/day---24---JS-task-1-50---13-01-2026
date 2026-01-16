@@ -1,0 +1,101 @@
+<!-- ================= TASK 36 ================= -->
+<section id="task36">
+<h2>36. User Role Management</h2>
+<input id="roleName" placeholder="User Name">
+<select id="roleType">
+<option>User</option><option>Admin</option>
+</select>
+<button onclick="addRole()">Add</button>
+<ul id="roleList"></ul>
+</section>
+
+<!-- ================= TASK 37 ================= -->
+<section id="task37">
+<h2>37. Simple Poll (Show Counts)</h2>
+<select id="pollOpt">
+<option>Option A</option><option>Option B</option><option>Option C</option>
+</select>
+<button onclick="vote()">Vote</button>
+<p>A: <span id="va">0</span></p>
+<p>B: <span id="vb">0</span></p>
+<p>C: <span id="vc">0</span></p>
+</section>
+
+<!-- ================= TASK 38 ================= -->
+<section id="task38">
+<h2>38. Profile Image Upload & Preview</h2>
+<input type="file" accept="image/*" onchange="previewImg(event)">
+<img id="imgPreview" width="120">
+</section>
+
+<!-- ================= TASK 39 ================= -->
+<section id="task39">
+<h2>39. Notification Preference</h2>
+<label><input type="checkbox" id="npEmail" onchange="savePref()"> Email</label><br>
+<label><input type="checkbox" id="npSMS" onchange="savePref()"> SMS</label><br>
+<label><input type="checkbox" id="npPush" onchange="savePref()"> Push</label><br>
+<p><b>Saved Preference:</b> <span id="prefOut"></span></p>
+</section>
+
+<!-- ================= TASK 40 ================= -->
+<section id="task40">
+<h2>40. Login History Viewer</h2>
+<input id="lhUser" placeholder="User">
+<button onclick="logLogin()">Login</button>
+<ul id="lhList"></ul>
+</section>
+
+<script>
+// ---------- TASK 36 ----------
+function addRole(){
+ let n=roleName.value.trim(), r=roleType.value;
+ if(!n){alert("Enter name");return;}
+ let li=document.createElement("li");
+ li.textContent=`${n} - ${r}`;
+ roleList.appendChild(li);
+ roleName.value="";
+}
+
+// ---------- TASK 37 ----------
+let a=0,b=0,c=0;
+function vote(){
+ let v=pollOpt.value;
+ if(v==="Option A") a++;
+ else if(v==="Option B") b++;
+ else c++;
+ va.textContent=a; vb.textContent=b; vc.textContent=c;
+}
+
+// ---------- TASK 38 ----------
+function previewImg(e){
+ let file=e.target.files[0];
+ imgPreview.src = URL.createObjectURL(file);
+}
+
+// ---------- TASK 39 ----------
+function savePref(){
+ let prefs=[];
+ if(npEmail.checked) prefs.push("Email");
+ if(npSMS.checked) prefs.push("SMS");
+ if(npPush.checked) prefs.push("Push");
+ prefOut.textContent=prefs.join(", ");
+ localStorage.notifPrefs=prefs.join("|");
+}
+if(localStorage.notifPrefs){
+ let p=localStorage.notifPrefs.split("|");
+ npEmail.checked=p.includes("Email");
+ npSMS.checked=p.includes("SMS");
+ npPush.checked=p.includes("Push");
+ prefOut.textContent=p.join(", ");
+}
+
+// ---------- TASK 40 ----------
+function logLogin(){
+ let u=lhUser.value.trim();
+ if(!u){alert("Enter username");return;}
+ let li=document.createElement("li");
+ li.textContent=u+" logged in @ "+new Date().toLocaleTimeString();
+ lhList.appendChild(li);
+ lhUser.value="";
+}
+</script>
